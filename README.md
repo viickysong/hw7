@@ -84,6 +84,33 @@ From the **repo root**, run **`python run_….py …`**. Each runner forwards **
 
 ---
 
+## Lecture 17 slide-deck pipeline (Canvas submission)
+
+Layout expected for grading:
+
+- **`Lecture_17_AI_screenplays.pdf`** — repo root (graders run the pipeline without searching for the deck).
+- **`lecture_pipeline/`** — implementation (agents, TTS, ffmpeg mux, orchestration).
+- **`lecture_materials/Lecture_17_transcript.txt`** — transcript used to build `style.json` in the full run.
+- **`projects/sample_lecture/slide_images/`** and **`projects/sample_lecture/audio/`** — empty folders (only `.gitkeep`) showing where rasterized slides and MP3s are written.
+
+**Do not commit** slide PNGs, MP3s, or MP4s (see `.gitignore`). Run outputs go under `projects/project_<UTC>/`.
+
+**Full pipeline** (from repo root, after `pip install -r requirements.txt` and a root `.env` with `GEMINI_API_KEY`):
+
+```bash
+bash run_lecture17_pipeline.sh
+```
+
+or:
+
+```bash
+python run_slide_deck_pipeline.py \
+  --pdf Lecture_17_AI_screenplays.pdf \
+  --transcript lecture_materials/Lecture_17_transcript.txt
+```
+
+---
+
 ## Sample data (optional)
 
 - **`projects/terminator_2_20260401_151738/`** — Example JSON from *Terminator 2* (large `scenes.json`). Not produced by the Awesome-O agents; useful as a shape reference.
