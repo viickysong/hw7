@@ -86,14 +86,28 @@ From the **repo root**, run **`python run_….py …`**. Each runner forwards **
 
 ## Lecture 17 slide-deck pipeline (Canvas submission)
 
-Layout expected for grading:
+Repository layout for graders (no PNG, MP3, or MP4 in git; empty media folders use `.gitkeep` only):
 
-- **`Lecture_17_AI_screenplays.pdf`** — repo root (graders run the pipeline without searching for the deck).
-- **`lecture_pipeline/`** — implementation (agents, TTS, ffmpeg mux, orchestration).
-- **`lecture_materials/Lecture_17_transcript.txt`** — transcript used to build `style.json` in the full run.
-- **`projects/sample_lecture/slide_images/`** and **`projects/sample_lecture/audio/`** — empty folders (only `.gitkeep`) showing where rasterized slides and MP3s are written.
+```text
+<repo root>/
+  Lecture_17_AI_screenplays.pdf   ← deck for the pipeline (required)
+  slide_images/                     ← empty (optional placeholder at root)
+  audio/                            ← empty (optional placeholder at root)
+  lecture_pipeline/                 ← Python implementation
+  lecture_materials/
+    Lecture_17_transcript.txt
+  projects/
+    sample_lecture/
+      slide_images/                 ← empty; mirrors a real project run
+      audio/                        ← empty
+  run_slide_deck_pipeline.py
+  run_lecture17_pipeline.sh
+  …
+```
 
-**Do not commit** slide PNGs, MP3s, or MP4s (see `.gitignore`). Run outputs go under `projects/project_<UTC>/`.
+When you run the pipeline, slide PNGs and MP3s are created under **`projects/project_<UTC>/slide_images/`** and **`projects/project_<UTC>/audio/`** (not in the root `slide_images/` / `audio/` folders unless you point tools there yourself).
+
+**Do not commit** raster images or audio/video exports (see `.gitignore`).
 
 **Full pipeline** (from repo root, after `pip install -r requirements.txt` and a root `.env` with `GEMINI_API_KEY`):
 
